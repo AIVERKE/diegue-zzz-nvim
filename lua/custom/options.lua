@@ -1,5 +1,8 @@
 require "nvchad.options"
 
+-- NvChad desactiva el proveedor de Python; molten-nvim lo necesita
+vim.g.loaded_python3_provider = nil
+
 local opt = vim.opt
 
 -- Usamos el nombre directo del ejecutable
