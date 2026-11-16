@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "gruvbox",
+	theme = "gruvbox_warm",
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },
