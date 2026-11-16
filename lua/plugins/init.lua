@@ -120,4 +120,37 @@ return {
     end,
   },
 
+  {
+    "nvim-mini/mini.map",
+    version = false,
+    event = "VeryLazy",
+    config = function()
+      local map = require "mini.map"
+      map.setup {
+        integrations = {
+          map.gen_integration.builtin_search(), -- resultados de búsqueda "/"
+          map.gen_integration.diagnostic { -- errores y avisos del LSP
+            error = "DiagnosticFloatingError",
+            warn = "DiagnosticFloatingWarn",
+          },
+          map.gen_integration.gitsigns(), -- líneas añadidas/cambiadas en git
+        },
+        symbols = { encode = map.gen_encode_symbols.dot "4x2" }, -- estilo puntitos (braille)
+        window = { side = "right", width = 12, winblend = 15, show_integration_count = false },
+      }
+
+      -- Abrir automáticamente, como en VS Code
+      map.open()
+
+      -- Que la búsqueda con n/N/*/# también se refleje en el minimapa
+      for _, key in ipairs { "n", "N", "*", "#" } do
+        vim.keymap.set("n", key, key .. "<Cmd>lua MiniMap.refresh({}, {lines = false, scrollbar = false})<CR>")
+      end
+
+      local k = vim.keymap.set
+      k("n", "<leader>tm", map.toggle, { desc = "Minimapa mostrar/ocultar" })
+      k("n", "<leader>tf", map.toggle_focus, { desc = "Minimapa entrar/salir (navegar)" })
+    end,
+  },
+
 }
