@@ -20,3 +20,6 @@ opt.shellslash = true
 -- Portapapeles del sistema (usa win32yank)
 opt.clipboard = "unnamedplus"
 opt.relativenumber = true
+
+-- Preferir finales de línea Unix (LF) para evitar ^M
+opt.fileformats = { "unix", "dos" }

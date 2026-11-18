@@ -23,7 +23,25 @@ vim.lsp.config("ts_ls", {
 -- ESLint (NestJS lo trae configurado por defecto)
 vim.lsp.config("eslint", { cmd = cmd "vscode-eslint-language-server" })
 
-local servers = { "html", "cssls", "ts_ls", "eslint" }
+-- Python / FastAPI: tipos, autocompletado (Pydantic, rutas) y auto-imports
+vim.lsp.config("pyright", {
+  cmd = cmd "pyright-langserver",
+  settings = {
+    python = {
+      analysis = {
+        typeCheckingMode = "basic",
+        autoImportCompletions = true,
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "openFilesOnly",
+      },
+    },
+  },
+})
+-- Ruff: linting rápido para Python
+vim.lsp.config("ruff", { cmd = { "ruff", "server" } })
+
+local servers = { "html", "cssls", "ts_ls", "eslint", "pyright", "ruff" }
 vim.lsp.enable(servers)
 
 -- read :h vim.lsp.config for changing options of lsp servers
