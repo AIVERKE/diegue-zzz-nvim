@@ -121,6 +121,38 @@ return {
   },
 
   {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {
+      preset = "obsidian",
+      completions = { lsp = { enabled = true } },
+    },
+    config = function(_, opts)
+      require("render-markdown").setup(opts)
+      vim.keymap.set("n", "<leader>mR", "<cmd>RenderMarkdown toggle<CR>", { desc = "Markdown render on/off" })
+      vim.keymap.set("n", "<leader>mP", "<cmd>RenderMarkdown preview<CR>", { desc = "Markdown render vista lateral" })
+    end,
+  },
+
+  {
+    "iamcco/markdown-preview.nvim",
+    cmd = { "MarkdownPreview", "MarkdownPreviewToggle", "MarkdownPreviewStop" },
+    ft = { "markdown" },
+    build = function()
+      vim.fn["mkdp#util#install"]()
+    end,
+    init = function()
+      vim.g.mkdp_auto_start = 0
+      vim.g.mkdp_auto_close = 1
+      vim.g.mkdp_filetypes = { "markdown" }
+    end,
+    config = function()
+      vim.keymap.set("n", "<leader>mp", "<cmd>MarkdownPreviewToggle<CR>", { desc = "Markdown preview en navegador" })
+    end,
+  },
+
+  {
     "nvim-mini/mini.map",
     version = false,
     event = "VeryLazy",
