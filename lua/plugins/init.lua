@@ -154,6 +154,7 @@ return {
 
   {
     "nvim-mini/mini.map",
+    enabled = false,
     version = false,
     event = "VeryLazy",
     config = function()
