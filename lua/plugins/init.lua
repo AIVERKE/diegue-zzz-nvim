@@ -188,6 +188,10 @@ return {
     "kdheepak/lazygit.nvim",
     cmd = { "LazyGit", "LazyGitCurrentFile", "LazyGitFilter", "LazyGitFilterCurrentFile" },
     dependencies = { "nvim-lua/plenary.nvim" },
+    init = function()
+      -- `e` en lazygit abre el archivo en este nvim, no en uno anidado
+      require("custom.lazygit_open").setup()
+    end,
     keys = {
       { "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
     },
