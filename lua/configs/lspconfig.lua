@@ -40,6 +40,15 @@ vim.lsp.config("pyright", {
 })
 -- Ruff: linting rápido para Python
 vim.lsp.config("ruff", { cmd = { "ruff", "server" } })
+-- Pyright ya da la info de hover; quitamos la de Ruff para que no salga duplicada
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == "ruff" then
+      client.server_capabilities.hoverProvider = false
+    end
+  end,
+})
 
 local servers = { "html", "cssls", "ts_ls", "eslint", "pyright", "ruff" }
 vim.lsp.enable(servers)

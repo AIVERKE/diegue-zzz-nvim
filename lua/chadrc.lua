@@ -1,20 +1,48 @@
--- This file needs to have same structure as nvconfig.lua 
+-- This file needs to have same structure as nvconfig.lua
 -- https://github.com/NvChad/ui/blob/v3.0/lua/nvconfig.lua
--- Please read that file to know all available options :( 
+-- Please read that file to know all available options :(
 
 ---@type ChadrcConfig
 local M = {}
 
 M.base46 = {
-	theme = "gruvbox_warm",
+  theme = "gruvbox_obsidian",
 
-	-- hl_override = {
-	-- 	Comment = { italic = true },
-	-- 	["@comment"] = { italic = true },
-	-- },
+  -- hl_override = {
+  -- 	Comment = { italic = true },
+  -- 	["@comment"] = { italic = true },
+  -- },
 }
 
--- M.nvdash = { load_on_startup = true }
+-- Pantalla de inicio (nvdash). La lista de botones va completa: NvChad la
+-- fusiona por posición con la de por defecto.
+M.nvdash = {
+  load_on_startup = true,
+  header = require("custom.headers").silueta, -- o .silueta
+  buttons = {
+    { txt = "  Find File", keys = "ff", cmd = "Telescope find_files" },
+    { txt = "  Recent Files", keys = "fo", cmd = "Telescope oldfiles" },
+    { txt = "󰈭  Find Word", keys = "fw", cmd = "Telescope live_grep" },
+    { txt = "  LazyGit", keys = "lg", cmd = "LazyGit" },
+    { txt = "󰇥  Yazi", keys = "yz", cmd = "Yazi cwd" },
+    { txt = "󰠮  Notes", keys = "nt", cmd = "cd ~/Documents/Notes | Yazi cwd" },
+    { txt = "󱥚  Themes", keys = "th", cmd = ":lua require('nvchad.themes').open()" },
+    { txt = "  Mappings", keys = "ch", cmd = "NvCheatsheet" },
+
+    { txt = "─", hl = "NvDashFooter", no_gap = true, rep = true },
+    {
+      txt = function()
+        local stats = require("lazy").stats()
+        local ms = math.floor(stats.startuptime) .. " ms"
+        return "  Loaded " .. stats.loaded .. "/" .. stats.count .. " plugins in " .. ms
+      end,
+      hl = "NvDashFooter",
+      no_gap = true,
+      content = "fit",
+    },
+    { txt = "─", hl = "NvDashFooter", no_gap = true, rep = true },
+  },
+}
 -- M.ui = {
 --       tabufline = {
 --          lazyload = false

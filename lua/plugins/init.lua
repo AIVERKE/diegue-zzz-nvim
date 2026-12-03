@@ -152,38 +152,57 @@ return {
     end,
   },
 
+  -- nvim-tree: en Windows `git status` tarda más que los 400 ms por defecto
+  -- (sobre todo al arrancar o en repos grandes) y nvim-tree apagaba el git.
   {
-    "nvim-mini/mini.map",
-    enabled = false,
-    version = false,
-    event = "VeryLazy",
-    config = function()
-      local map = require "mini.map"
-      map.setup {
-        integrations = {
-          map.gen_integration.builtin_search(), -- resultados de búsqueda "/"
-          map.gen_integration.diagnostic { -- errores y avisos del LSP
-            error = "DiagnosticFloatingError",
-            warn = "DiagnosticFloatingWarn",
-          },
-          map.gen_integration.gitsigns(), -- líneas añadidas/cambiadas en git
-        },
-        symbols = { encode = map.gen_encode_symbols.dot "4x2" }, -- estilo puntitos (braille)
-        window = { side = "right", width = 12, winblend = 15, show_integration_count = false },
-      }
-
-      -- Abrir automáticamente, como en VS Code
-      map.open()
-
-      -- Que la búsqueda con n/N/*/# también se refleje en el minimapa
-      for _, key in ipairs { "n", "N", "*", "#" } do
-        vim.keymap.set("n", key, key .. "<Cmd>lua MiniMap.refresh({}, {lines = false, scrollbar = false})<CR>")
-      end
-
-      local k = vim.keymap.set
-      k("n", "<leader>tm", map.toggle, { desc = "Minimapa mostrar/ocultar" })
-      k("n", "<leader>tf", map.toggle_focus, { desc = "Minimapa entrar/salir (navegar)" })
-    end,
+    "nvim-tree/nvim-tree.lua",
+    opts = {
+      git = { timeout = 3000 },
+      -- Mostrar siempre .env, .env.local, .env.example... aunque estén en .gitignore
+      -- (el resto de ignorados sigue oculto; `I` en el árbol los muestra todos).
+      filters = {
+        exclude = { "[/\\]%.env[^/\\]*$" },
+      },
+    },
   },
 
+  -- Yazi flotante dentro de nvim
+  {
+    "mikavilpas/yazi.nvim",
+    version = "*",
+    event = "VeryLazy",
+    dependencies = { { "nvim-lua/plenary.nvim", lazy = true } },
+    keys = {
+      { "<leader>-", mode = { "n", "v" }, "<cmd>Yazi<cr>", desc = "Yazi en el archivo actual" },
+      { "<leader>yw", "<cmd>Yazi cwd<cr>", desc = "Yazi en el directorio de trabajo" },
+      { "<leader>yr", "<cmd>Yazi toggle<cr>", desc = "Yazi reanudar última sesión" },
+    },
+    opts = {
+      open_for_directories = false, -- las carpetas las sigue abriendo nvim-tree
+      keymaps = { show_help = "<f1>" },
+    },
+  },
+
+  -- Lazygit en ventana flotante
+  {
+    "kdheepak/lazygit.nvim",
+    cmd = { "LazyGit", "LazyGitCurrentFile", "LazyGitFilter", "LazyGitFilterCurrentFile" },
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
+    },
+  },
+
+  -- Resaltar y buscar TODO / FIXME / NOTE...
+  {
+    "folke/todo-comments.nvim",
+    event = "User FilePost",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {},
+    keys = {
+      { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Buscar TODOs (Telescope)" },
+      { "]t", function() require("todo-comments").jump_next() end, desc = "Siguiente TODO" },
+      { "[t", function() require("todo-comments").jump_prev() end, desc = "TODO anterior" },
+    },
+  },
 }
